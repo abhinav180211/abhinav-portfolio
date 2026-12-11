@@ -3,186 +3,189 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Abhinav — AI / GenAI Developer</title>
-<meta name="description" content="Abhinav — AI / GenAI Developer building LLM-powered systems, RAG agents and inference pipelines. Noida, India." />
+<title>Abhinav, AI Engineer</title>
+<meta name="description" content="Abhinav is an AI Engineer building production Generative AI and LLM systems, RAG pipelines and GenAI agents. Based in Noida, India, open to relocation and visa sponsorship." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
+  /* Layout idea: one calm column, mono kickers, production systems given the most weight, dark by system setting with a light twin. */
   :root{
-    --bg:#0b0f14;
-    --bg-alt:#11161d;
-    --card:#141a22;
-    --border:#232b36;
-    --text:#e6edf3;
-    --text-dim:#8b98a5;
-    --accent:#4f9dff;
-    --accent-soft:#4f9dff22;
-    --green:#3fd68c;
-    --amber:#ffb454;
-    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --bg:#f5f7fa;
+    --bg-alt:#eaeff5;
+    --card:#ffffff;
+    --border:#d5dde7;
+    --text:#0f1722;
+    --dim:#475667;
+    --accent:#1a5fc4;
+    --accent-soft:#1a5fc41a;
+    --ok:#0b7a4b;
+    --ok-soft:#0b7a4b1a;
+    --on-accent:#ffffff;
+    --nav-bg:rgba(245,247,250,.88);
+    --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
   }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b0f14; --bg-alt:#11161d; --card:#141a22; --border:#26303c;
+      --text:#e6edf3; --dim:#93a1af; --accent:#5aa5ff; --accent-soft:#5aa5ff22;
+      --ok:#3fd68c; --ok-soft:#3fd68c1f; --on-accent:#04101f; --nav-bg:rgba(11,15,20,.85);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b0f14; --bg-alt:#11161d; --card:#141a22; --border:#26303c;
+    --text:#e6edf3; --dim:#93a1af; --accent:#5aa5ff; --accent-soft:#5aa5ff22;
+    --ok:#3fd68c; --ok-soft:#3fd68c1f; --on-accent:#04101f; --nav-bg:rgba(11,15,20,.85);
+    color-scheme:dark;
+  }
+
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--sans);
-    line-height:1.6;
-  }
+  body{background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6; font-size:16px; -webkit-font-smoothing:antialiased;}
   a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  h1,h2,h3{text-wrap:balance;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px;}
   .container{max-width:1080px; margin:0 auto; padding:0 24px;}
-  section{padding:88px 0;}
+  section{padding:80px 0; scroll-margin-top:56px;}
+  .mono{font-family:var(--mono);}
 
   /* NAV */
-  header.nav{
-    position:sticky; top:0; z-index:50;
-    background:rgba(11,15,20,0.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  .nav-inner{
-    max-width:1080px; margin:0 auto; padding:16px 24px;
-    display:flex; align-items:center; justify-content:space-between;
-  }
-  .logo{font-family:var(--mono); font-weight:700; letter-spacing:1px; color:var(--text);}
+  header.nav{position:sticky; top:0; z-index:50; background:var(--nav-bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--border);}
+  .nav-inner{max-width:1080px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .logo{font-family:var(--mono); font-weight:600; letter-spacing:1px;}
   .logo span{color:var(--accent);}
-  nav.links{display:flex; gap:28px; font-size:14px; color:var(--text-dim);}
+  nav.links{display:flex; gap:26px; font-size:14px; color:var(--dim);}
   nav.links a:hover{color:var(--text);}
+  .nav-cta{display:none; font-family:var(--mono); font-size:13px; padding:7px 14px; border:1px solid var(--border); border-radius:8px;}
 
   /* HERO */
-  .hero{padding:120px 0 80px;}
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:var(--mono); font-size:12px; letter-spacing:1px;
-    color:var(--green); background:#3fd68c15; border:1px solid #3fd68c40;
-    padding:6px 14px; border-radius:100px; margin-bottom:24px;
-  }
-  .eyebrow::before{content:"●"; font-size:8px;}
-  h1.hero-title{
-    font-size:56px; font-weight:800; line-height:1.1; letter-spacing:-1.5px;
-    margin-bottom:20px;
-  }
+  .hero{padding:96px 0 72px;}
+  .hero-grid{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr); gap:48px; align-items:start;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px; letter-spacing:.4px; color:var(--ok); background:var(--ok-soft); padding:6px 14px; border-radius:100px; margin-bottom:24px;}
+  .eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--ok);}
+  h1.hero-title{font-size:60px; font-weight:700; line-height:1.04; letter-spacing:-1.8px; margin-bottom:14px;}
   h1.hero-title .accent{color:var(--accent);}
-  p.hero-sub{
-    font-size:18px; color:var(--text-dim); max-width:640px; margin-bottom:36px;
-  }
-  .hero-cta{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:64px;}
-  .btn{
-    font-family:var(--mono); font-size:14px; padding:12px 22px; border-radius:8px;
-    border:1px solid var(--border);
-  }
-  .btn.primary{background:var(--accent); color:#04101f; font-weight:600; border-color:var(--accent);}
-  .btn.ghost{color:var(--text); }
+  .hero-role{font-family:var(--mono); font-size:14px; color:var(--dim); margin-bottom:22px; letter-spacing:.2px;}
+  p.hero-sub{font-size:17px; color:var(--dim); max-width:60ch; margin-bottom:32px;}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{font-family:var(--mono); font-size:13.5px; padding:11px 20px; border-radius:8px; border:1px solid var(--border); display:inline-flex; align-items:center; gap:6px;}
+  .btn.primary{background:var(--accent); color:var(--on-accent); font-weight:600; border-color:var(--accent);}
+  .btn.primary:hover{filter:brightness(1.08);}
   .btn.ghost:hover{border-color:var(--accent); color:var(--accent);}
 
-  .stats{
-    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
-    background:var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden;
-  }
-  .stat{background:var(--bg-alt); padding:24px 16px; text-align:center;}
-  .stat .num{font-family:var(--mono); font-size:28px; font-weight:700; color:var(--accent);}
-  .stat .label{font-size:12px; color:var(--text-dim); margin-top:4px;}
+  .profile{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px;}
+  .profile h2{font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin-bottom:14px;}
+  .profile dl > div{display:grid; grid-template-columns:92px minmax(0,1fr); gap:12px; padding:9px 0; border-top:1px solid var(--border); font-size:14px;}
+  .profile dl > div:first-child{border-top:0;}
+  .profile dt{font-family:var(--mono); font-size:12.5px; color:var(--dim); padding-top:1px;}
+  .profile dd{color:var(--text);}
 
-  /* WHY */
-  .why{
-    background:var(--card); border:1px solid var(--border); border-radius:16px;
-    padding:40px; margin-top:88px; display:flex; gap:24px; align-items:flex-start;
-  }
-  .why .icon{font-size:28px;}
-  .why h3{font-size:15px; font-family:var(--mono); color:var(--accent); margin-bottom:12px; letter-spacing:0.5px;}
-  .why p{color:var(--text-dim); font-size:15px;}
-  .why strong{color:var(--text); font-weight:600;}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-top:56px;}
+  .stat{background:var(--bg-alt); padding:20px 16px; text-align:center;}
+  .stat .num{font-family:var(--mono); font-size:26px; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums;}
+  .stat .label{font-size:12.5px; color:var(--dim); margin-top:2px;}
 
   /* SECTION HEADS */
-  .section-head{margin-bottom:48px;}
-  .kicker{font-family:var(--mono); font-size:13px; color:var(--accent); letter-spacing:1px; margin-bottom:8px;}
-  .section-head h2{font-size:32px; font-weight:800; letter-spacing:-0.5px;}
+  .section-head{margin-bottom:36px; max-width:68ch;}
+  .kicker{font-family:var(--mono); font-size:12.5px; color:var(--accent); letter-spacing:1px; margin-bottom:8px;}
+  .section-head h2{font-size:32px; font-weight:700; letter-spacing:-.6px; line-height:1.2;}
+  .section-head p{color:var(--dim); margin-top:10px;}
+
+  /* SHARED */
+  .card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:26px; display:flex; flex-direction:column; gap:12px; min-width:0;}
+  .pill{align-self:flex-start; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.6px; padding:4px 10px; border-radius:100px; background:var(--accent-soft); color:var(--accent);}
+  .pill.ok{background:var(--ok-soft); color:var(--ok);}
+  .card h3{font-size:20px; font-weight:600; line-height:1.3;}
+  .card p{color:var(--dim); font-size:14.5px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chips li{font-family:var(--mono); font-size:11.5px; color:var(--dim); border:1px solid var(--border); padding:3px 9px; border-radius:6px; background:var(--bg-alt);}
+  .label-sm{font-family:var(--mono); font-size:11.5px; letter-spacing:.8px; text-transform:uppercase; color:var(--dim);}
+  .bullets{display:flex; flex-direction:column; gap:8px; padding-left:18px; list-style:disc; color:var(--dim); font-size:14px;}
+  .bullets li::marker{color:var(--accent);}
+
+  /* SYSTEMS */
+  .systems-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px;}
+  .ownership{font-family:var(--mono); font-size:12px; color:var(--ok); margin-top:auto;}
+  .layer{margin-top:20px; background:var(--bg-alt); border:1px solid var(--border); border-radius:12px; padding:24px 26px; display:grid; grid-template-columns:200px minmax(0,1fr); gap:24px; align-items:start;}
+  .layer h3{font-size:17px; font-weight:600;}
+  .layer p{color:var(--dim); font-size:14.5px; max-width:70ch;}
+  .layer .chips{margin-top:14px;}
 
   /* PROJECTS */
-  .projects-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
-  .card{
-    background:var(--card); border:1px solid var(--border); border-radius:14px;
-    padding:26px; display:flex; flex-direction:column; gap:12px;
-    transition:border-color .15s ease, transform .15s ease;
-  }
-  .card:hover{border-color:var(--accent); transform:translateY(-2px);}
-  .card.featured{grid-column:span 2; background:linear-gradient(155deg,#141a22,#101820);}
-  .card-top{display:flex; justify-content:space-between; align-items:center;}
-  .tag-pill{
-    font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;
-    padding:4px 10px; border-radius:100px; background:var(--accent-soft); color:var(--accent);
-  }
-  .tag-pill.new{background:#3fd68c22; color:var(--green);}
-  .card h3{font-size:19px; font-weight:700;}
-  .card p{color:var(--text-dim); font-size:14px;}
-  .card ul.detail{color:var(--text-dim); font-size:13.5px; padding-left:18px; display:flex; flex-direction:column; gap:6px;}
-  .stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:8px;}
-  .stack span{
-    font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
-    border:1px solid var(--border); padding:3px 9px; border-radius:6px;
-  }
+  .projects-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px;}
+  .card.featured{grid-column:span 2;}
+  .card.link-card{transition:border-color .15s ease, transform .15s ease;}
+  .card.link-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .earlier{margin-top:36px;}
+  .earlier h3{margin-bottom:12px;}
+  .earlier-row{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.1fr); gap:24px; padding:16px 0; border-top:1px solid var(--border); align-items:start;}
+  .earlier-row:last-child{border-bottom:1px solid var(--border);}
+  .earlier-row strong{font-weight:600; font-size:15px;}
+  .earlier-row p{color:var(--dim); font-size:14px;}
+  .earlier-row .chips{justify-content:flex-start;}
 
   /* EXPERIENCE */
-  .timeline{display:flex; flex-direction:column; gap:0;}
-  .tl-item{
-    display:grid; grid-template-columns:160px 1fr; gap:32px;
-    padding:28px 0; border-top:1px solid var(--border);
-  }
+  .tl-item{display:grid; grid-template-columns:170px minmax(0,1fr); gap:32px; padding:30px 0; border-top:1px solid var(--border);}
   .tl-item:last-child{border-bottom:1px solid var(--border);}
-  .tl-date{font-family:var(--mono); font-size:12.5px; color:var(--accent); padding-top:2px;}
-  .tl-role{font-size:18px; font-weight:700; margin-bottom:2px;}
-  .tl-org{font-size:13.5px; color:var(--text-dim); margin-bottom:12px;}
-  .tl-desc{color:var(--text-dim); font-size:14.5px; margin-bottom:14px;}
-  .tl-tags{display:flex; flex-wrap:wrap; gap:8px;}
-  .tl-tags span{
-    font-family:var(--mono); font-size:11.5px; color:var(--text); background:var(--bg-alt);
-    border:1px solid var(--border); padding:3px 9px; border-radius:6px;
-  }
+  .tl-date{font-family:var(--mono); font-size:12.5px; color:var(--accent); padding-top:4px; letter-spacing:.3px;}
+  .tl-role{font-size:19px; font-weight:600; margin-bottom:2px;}
+  .tl-org{font-size:14px; color:var(--dim); margin-bottom:14px;}
+  .tl-item .bullets{margin-bottom:16px; max-width:75ch;}
+  .tl-item .bullets strong{color:var(--text); font-weight:600;}
 
   /* SKILLS */
-  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-  .skill-card{background:var(--bg-alt); border:1px solid var(--border); border-radius:12px; padding:22px;}
-  .skill-card h4{font-family:var(--mono); font-size:13px; color:var(--green); margin-bottom:14px; letter-spacing:0.5px;}
-  .skill-card .chips{display:flex; flex-wrap:wrap; gap:8px;}
-  .skill-card .chips span{font-size:13px; color:var(--text-dim);}
-  .skill-card .chips span:not(:last-child)::after{content:"·"; margin-left:8px; color:var(--border);}
+  .skills-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;}
+  .skill-card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; min-width:0;}
+  .skill-card h3{font-family:var(--mono); font-size:12.5px; font-weight:500; color:var(--ok); margin-bottom:14px; letter-spacing:.6px; text-transform:uppercase;}
 
-  /* ACHIEVEMENTS */
-  .ach-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
-  .ach-card{
-    background:var(--card); border:1px solid var(--border); border-radius:12px;
-    padding:22px; display:flex; gap:14px; align-items:flex-start;
-  }
-  .ach-card .emoji{font-size:22px;}
-  .ach-card strong{display:block; font-size:14.5px; margin-bottom:2px;}
-  .ach-card span{font-size:13px; color:var(--text-dim);}
+  /* EDUCATION */
+  .edu-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:20px;}
+  .edu-year{font-family:var(--mono); font-size:12.5px; color:var(--accent);}
+  .cert-list{display:flex; flex-direction:column;}
+  .cert-list li{display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid var(--border); font-size:14.5px;}
+  .cert-list li:first-child{border-top:0; padding-top:0;}
+  .cert-list li:last-child{padding-bottom:0;}
+  .cert-list span{color:var(--dim); font-size:13px; text-align:right;}
+  .coding{margin-top:20px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px;}
+  .coding a.card:hover{border-color:var(--accent);}
+  .coding strong{font-size:16px; font-weight:600;}
 
   /* CONTACT */
-  .contact-box{
-    background:linear-gradient(155deg,#141a22,#0d1721);
-    border:1px solid var(--border); border-radius:20px; padding:56px; text-align:center;
-  }
-  .contact-box h2{font-size:32px; font-weight:800; margin-bottom:16px;}
-  .contact-box p{color:var(--text-dim); max-width:520px; margin:0 auto 32px;}
-  .contact-links{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
-  .contact-links a{
-    font-family:var(--mono); font-size:13.5px; padding:10px 18px; border-radius:8px;
-    border:1px solid var(--border);
-  }
-  .contact-links a:hover{border-color:var(--accent); color:var(--accent);}
+  .contact-box{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:52px 40px; text-align:center;}
+  .contact-box h2{font-size:32px; font-weight:700; letter-spacing:-.6px; margin-bottom:14px; line-height:1.2;}
+  .contact-box p.lead{color:var(--dim); max-width:56ch; margin:0 auto 24px;}
+  .contact-direct{display:flex; justify-content:center; gap:10px 28px; flex-wrap:wrap; font-family:var(--mono); font-size:14px; margin-bottom:26px;}
+  .contact-links{display:flex; justify-content:center; gap:12px; flex-wrap:wrap;}
+  footer{border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--dim); font-size:13px;}
 
-  footer{border-top:1px solid var(--border); padding:32px 0; text-align:center; color:var(--text-dim); font-size:13px;}
-
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:32px;}
+    .layer{grid-template-columns:1fr; gap:10px;}
+    .earlier-row{grid-template-columns:1fr; gap:8px;}
+    .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .edu-grid{grid-template-columns:1fr;}
+  }
   @media (max-width:760px){
+    section{padding:60px 0;}
     nav.links{display:none;}
-    h1.hero-title{font-size:36px;}
-    .stats{grid-template-columns:repeat(2,1fr);}
-    .why{flex-direction:column; padding:26px;}
-    .projects-grid{grid-template-columns:1fr;}
+    .nav-cta{display:inline-block;}
+    .hero{padding:56px 0 48px;}
+    h1.hero-title{font-size:42px; letter-spacing:-1px;}
+    .stats{grid-template-columns:repeat(2,1fr); margin-top:40px;}
+    .systems-grid,.projects-grid,.coding{grid-template-columns:1fr;}
     .card.featured{grid-column:span 1;}
     .tl-item{grid-template-columns:1fr; gap:6px;}
     .skills-grid{grid-template-columns:1fr;}
-    .ach-grid{grid-template-columns:1fr;}
-    .contact-box{padding:32px 22px;}
+    .contact-box{padding:36px 22px;}
+    .section-head h2,.contact-box h2{font-size:27px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .card.link-card{transition:none;}
+    .card.link-card:hover{transform:none;}
   }
 </style>
 </head>
@@ -190,40 +193,99 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <div class="logo">ABHINAV<span>.</span></div>
-    <nav class="links">
+    <a class="logo" href="#about" aria-label="Abhinav, home">ABHINAV<span>.</span></a>
+    <nav class="links" aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#systems">Systems</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
+    <a class="nav-cta" href="#contact">Contact</a>
   </div>
 </header>
 
+<main>
+
 <section class="hero" id="about">
   <div class="container">
-    <div class="eyebrow">Open to AI / LLM Developer Roles</div>
-    <h1 class="hero-title">Hi, I'm Abhinav<br/>AI / GenAI <span class="accent">Developer</span></h1>
-    <p class="hero-sub">I build LLM-powered systems — RAG agents, inference pipelines and GenAI services — and I know how they behave in production from working on them on H100 GPUs. Based in Noida, India, looking to join an <strong style="color:var(--text)">AI Development Team</strong>.</p>
-    <div class="hero-cta">
-      <a class="btn primary" href="mailto:abhinavchauhan591@gmail.com">Get in Touch →</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/abhinav-chauhan-758a7a224/" target="_blank">LinkedIn ↗</a>
-      <a class="btn ghost" href="https://leetcode.com/u/Abhinavchauhan18/" target="_blank">LeetCode ↗</a>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="num">3+</div><div class="label">Production GenAI Products</div></div>
-      <div class="stat"><div class="num">20B</div><div class="label">Parameter LLMs</div></div>
-      <div class="stat"><div class="num">400+</div><div class="label">LeetCode Problems</div></div>
-      <div class="stat"><div class="num">H100</div><div class="label">GPU Infra Experience</div></div>
-    </div>
-
-    <div class="why">
-      <div class="icon">🤖</div>
+    <div class="hero-grid">
       <div>
-        <h3>WHY I'M MOVING INTO AI DEVELOPMENT</h3>
-        <p>I've spent <strong>1.10+ years</strong> inside production GenAI systems — RAG pipelines, LLM inference on H100 GPUs and multi-service microservice chains — so I've seen first-hand what it takes to keep AI systems reliable at scale. I've now moved to building them: <strong>DOC Agent</strong>, a RAG documentation assistant with cited answers, and a <strong>Kubernetes profiling agent</strong> that uses an LLM to turn flamegraphs into performance reports. I write the code and I design for reliability and cost from day one.</p>
+        <div class="eyebrow">Open to AI Engineer and LLM Engineer roles abroad</div>
+        <h1 class="hero-title">Abhinav<br /><span class="accent">AI Engineer</span></h1>
+        <p class="hero-role">Generative AI &amp; LLM systems · RAG pipelines</p>
+        <p class="hero-sub">I build and run production Generative AI systems: LLM inference pipelines, RAG-based chat agents and multi-service architectures serving a 20B-parameter model on NVIDIA H100 GPUs. After about two years at BusinessNext I own WorkNext and Gen EmailBot end to end, and I want to design, scale and ship intelligent systems in a team abroad.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="mailto:abhinavchauhan591@gmail.com">Get in touch →</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/abhinav-chauhan-758a7a224/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn ghost" href="https://leetcode.com/u/Abhinavchauhan18/" target="_blank" rel="noopener">LeetCode ↗</a>
+        </div>
+      </div>
+
+      <aside class="profile" aria-labelledby="glance">
+        <h2 id="glance">At a glance</h2>
+        <dl>
+          <div><dt>Now</dt><dd>Junior Engineer, AI Development at BusinessNext</dd></div>
+          <div><dt>Focus</dt><dd>LLM inference, RAG, GenAI agents</dd></div>
+          <div><dt>Serving</dt><dd>20B-parameter model on NVIDIA H100 (Nebius)</dd></div>
+          <div><dt>Core stack</dt><dd>Python, Java, gRPC, REST, Milvus</dd></div>
+          <div><dt>Ops</dt><dd>Kubernetes, Rancher, Grafana</dd></div>
+          <div><dt>Based in</dt><dd>Noida, India</dd></div>
+          <div><dt>Open to</dt><dd>Relocation and visa sponsorship</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><div class="num">~2 yrs</div><div class="label">Building production GenAI</div></div>
+      <div class="stat" role="listitem"><div class="num">20B</div><div class="label">Parameter model in service</div></div>
+      <div class="stat" role="listitem"><div class="num">H100</div><div class="label">NVIDIA GPU infrastructure</div></div>
+      <div class="stat" role="listitem"><div class="num">400+</div><div class="label">LeetCode problems solved</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">01 / Production systems</div>
+      <h2>Two GenAI products I own end to end</h2>
+      <p>Both run on the same GenAI infrastructure at BusinessNext. I joined as an apprentice in January 2025 and took full ownership in January 2026.</p>
+    </div>
+
+    <div class="systems-grid">
+      <article class="card">
+        <span class="pill ok">LLM summarization</span>
+        <h3>WorkNext</h3>
+        <p>An LLM-based summarization engine serving a 20B-parameter model on Nebius H100 GPUs. I own the whole path: data flow, prompting, inference and monitoring.</p>
+        <p>As an apprentice I contributed to the production inference pipeline through the datanext-genai service (Sanic) and the businessnext-datanext-config service (gRPC).</p>
+        <ul class="chips" aria-label="WorkNext components">
+          <li>datanext-genai</li><li>Sanic</li><li>businessnext-datanext-config</li><li>gRPC</li><li>20B LLM</li><li>Nebius H100</li><li>Grafana</li>
+        </ul>
+        <div class="ownership">Contributor 2025 → Owner 2026</div>
+      </article>
+
+      <article class="card">
+        <span class="pill ok">NLU + RAG</span>
+        <h3>Gen EmailBot</h3>
+        <p>An email-intelligence system that combines natural language understanding with retrieval-augmented generation over Milvus embeddings, running on the same GenAI infrastructure.</p>
+        <p>I built the Milvus RAG retrieval and the NLU training workflows inside a pipeline that handles real-world email volume, across the emailpoller, emailsyndication and datanext-advance-analytics services.</p>
+        <ul class="chips" aria-label="Gen EmailBot components">
+          <li>Milvus</li><li>RAG</li><li>NLU training</li><li>emailpoller</li><li>emailsyndication</li><li>datanext-advance-analytics</li>
+        </ul>
+        <div class="ownership">Contributor 2025 → Owner 2026</div>
+      </article>
+    </div>
+
+    <div class="layer">
+      <h3>Production architecture</h3>
+      <div>
+        <p>I drive improvements across the gRPC, REST and Milvus vector search layers behind both products. The results feed decisions on how to scale GenAI infrastructure for latency, throughput and cost.</p>
+        <ul class="chips" aria-label="Architecture layers">
+          <li>gRPC</li><li>REST</li><li>Milvus vector search</li><li>Kubernetes</li><li>Rancher</li><li>Grafana</li><li>Kibana</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -232,74 +294,63 @@
 <section id="projects">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">// 01 — Projects</div>
-      <h2>Things I've Built</h2>
+      <div class="kicker">02 / Projects</div>
+      <h2>Agents and tools I built</h2>
+      <p>Three 2026 projects that turn the same production habits into smaller, self-contained tools.</p>
     </div>
 
     <div class="projects-grid">
-
-      <div class="card featured">
-        <div class="card-top">
-          <span class="tag-pill">AI Agent</span>
-        </div>
-        <h3>DOC Agent</h3>
-        <p>An AI-powered architecture &amp; API documentation assistant. Upload PDF/DOCX docs and ask questions in plain English — the agent retrieves the right chunks and answers with cited sources, page numbers, and relevance scores.</p>
-        <ul class="detail">
-          <li>Ingests PDFs/DOCX (PyPDFLoader, Docx2txtLoader), chunks with a RecursiveCharacterTextSplitter (512-char chunks, 50-char overlap), and embeds locally via HuggingFace all-MiniLM-L6-v2 — persisted in a local ChromaDB store.</li>
-          <li>On query: embeds the question, retrieves the top-5 similar chunks from ChromaDB, and generates the answer via the Groq API (Llama-3.3-70b-versatile).</li>
-          <li>Hybrid local/cloud design — documents, chunking, and embeddings never leave the local machine; only the retrieved-context prompt goes to Groq.</li>
-          <li>Tracks ingested files (<code>ingested.json</code>) to avoid duplicate re-ingestion, and logs every query (<code>queries.jsonl</code>) for observability and audit.</li>
+      <article class="card featured">
+        <span class="pill">AI agent · 2026</span>
+        <h3>DOC Agent: architecture and API documentation assistant</h3>
+        <p>A Streamlit RAG app. Upload PDF or DOCX architecture and API documents, ask questions in plain English, and get answers with cited sources, page numbers and relevance scores.</p>
+        <ul class="bullets">
+          <li>Loads documents with PyPDFLoader and Docx2txtLoader, splits them into 512-character chunks with 50-character overlap, and embeds them locally with HuggingFace all-MiniLM-L6-v2 into a ChromaDB store.</li>
+          <li>On each question it retrieves the top five similar chunks and generates the answer with Llama 3.3 70B through the Groq API.</li>
+          <li>Documents, chunking and embeddings stay on the local machine. Only the retrieved-context prompt goes to Groq.</li>
+          <li>Tracks ingested files in <code class="mono">ingested.json</code> to avoid duplicate ingestion, and logs every query to <code class="mono">queries.jsonl</code> for observability and audit.</li>
         </ul>
-        <div class="stack">
-          <span>RAG</span><span>LangChain</span><span>ChromaDB</span><span>Groq API</span><span>HuggingFace</span><span>Streamlit</span><span>Python</span>
-        </div>
-      </div>
+        <ul class="chips" aria-label="DOC Agent stack">
+          <li>RAG</li><li>LangChain</li><li>ChromaDB</li><li>Llama 3.3 70B</li><li>Groq API</li><li>HuggingFace</li><li>Streamlit</li><li>Python</li>
+        </ul>
+      </article>
 
-      <div class="card">
-        <div class="card-top"><span class="tag-pill new">New</span></div>
+      <article class="card link-card">
+        <span class="pill ok">Kubernetes · 2026</span>
         <h3>Kubernetes Performance Profiling Agent</h3>
-        <p>A web-based profiling agent that automates kubectl + py-spy / dotnet-trace workflows against live cluster pods — auto-discovers target PIDs, captures CPU flamegraphs, and uses an LLM to turn the raw trace into a readable performance report.</p>
-        <div class="stack">
-          <span>Python</span><span>Kubernetes</span><span>kubectl</span><span>py-spy</span><span>Flamegraph</span><span>LLM API</span>
-        </div>
-      </div>
+        <p>A web-based profiler that automates kubectl and py-spy or dotnet-trace workflows against live cluster pods. It finds the target process, captures CPU flamegraphs and uses an LLM to turn the trace into a readable performance report.</p>
+        <ul class="chips" aria-label="Profiling agent stack">
+          <li>Python</li><li>Kubernetes</li><li>kubectl</li><li>py-spy</li><li>dotnet-trace</li><li>Flamegraph</li><li>LLM API</li>
+        </ul>
+      </article>
 
-      <div class="card">
-        <div class="card-top"><span class="tag-pill">Kubernetes</span></div>
-        <h3>Kubasset</h3>
-        <p>Kubernetes asset management and observability tool. Provides visibility into cluster resources, tracks deployments, and surfaces performance metrics — bridging the gap between infra and AI workload monitoring.</p>
-        <div class="stack">
-          <span>Kubernetes API</span><span>K8s</span><span>Observability</span><span>Python</span>
-        </div>
-      </div>
+      <article class="card link-card">
+        <span class="pill ok">Kubernetes · 2026</span>
+        <h3>KubeAssist-AI</h3>
+        <p>A Kubernetes asset management and observability tool. It shows cluster resources and deployments and tracks the performance of AI workloads, so infrastructure and GenAI monitoring sit in one view.</p>
+        <ul class="chips" aria-label="KubeAssist-AI stack">
+          <li>Python</li><li>Kubernetes API</li><li>Observability</li>
+        </ul>
+      </article>
+    </div>
 
-      <div class="card">
-        <div class="card-top"><span class="tag-pill">Java</span></div>
-        <h3>Advanced PDF to Audio Converter</h3>
-        <p>Java-based accessibility tool that converts PDF documents into audio output, improving document accessibility for visually impaired users.</p>
-        <div class="stack">
-          <span>Java</span><span>Apache PDFBox</span><span>FreeTTS</span><span>Swing</span>
-        </div>
+    <div class="earlier">
+      <h3 class="label-sm">Earlier projects</h3>
+      <div class="earlier-row">
+        <strong>Advanced PDF to Audio Converter</strong>
+        <p>Java accessibility tool that reads PDF documents aloud for visually impaired users.</p>
+        <ul class="chips"><li>Java</li><li>Apache PDFBox</li><li>FreeTTS</li><li>Swing</li></ul>
       </div>
-
-      <div class="card">
-        <div class="card-top"><span class="tag-pill">Full Stack</span></div>
-        <h3>HR Management System</h3>
-        <p>Full-stack employee management application covering records, attendance, and payroll — designed with a desktop GUI and relational database backend.</p>
-        <div class="stack">
-          <span>Java</span><span>Swing</span><span>AWT</span><span>MySQL</span><span>IntelliJ</span>
-        </div>
+      <div class="earlier-row">
+        <strong>HR Management System</strong>
+        <p>Desktop application for employee records, attendance and payroll, backed by a relational database.</p>
+        <ul class="chips"><li>Java</li><li>Swing</li><li>AWT</li><li>MySQL</li></ul>
       </div>
-
-      <div class="card">
-        <div class="card-top"><span class="tag-pill">Database</span></div>
-        <h3>SQL — Library &amp; E-Commerce DBs</h3>
-        <p>Designed relational database schemas with full transaction flows: checkout, inventory management, and order tracking for both library and e-commerce domains.</p>
-        <div class="stack">
-          <span>SQL</span><span>DBMS</span><span>Schema Design</span>
-        </div>
+      <div class="earlier-row">
+        <strong>Library and E-Commerce databases</strong>
+        <p>Relational schemas with full transaction flows for checkout, inventory and order tracking.</p>
+        <ul class="chips"><li>SQL</li><li>DBMS</li><li>Schema design</li></ul>
       </div>
-
     </div>
   </div>
 </section>
@@ -307,32 +358,40 @@
 <section id="experience">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">// 02 — Experience</div>
-      <h2>Where I've Worked</h2>
+      <div class="kicker">03 / Experience</div>
+      <h2>Where I've worked</h2>
     </div>
 
-    <div class="timeline">
+    <div class="tl">
       <div class="tl-item">
-        <div class="tl-date">JAN 2026 — PRESENT</div>
+        <div class="tl-date">JAN 2026 – PRESENT</div>
         <div>
-          <div class="tl-role">Junior Engineer — AI Development</div>
-          <div class="tl-org">BUSINESSNEXT · Noida, India</div>
-          <div class="tl-desc">Own end-to-end development for WorkNext (AI summarization on a 20B-parameter LLM) and Gen EmailBot (NLU + RAG email intelligence), running on Nebius H100 GPUs. Drive improvements across the gRPC, REST and Milvus vector search layers that inform GenAI infrastructure scaling decisions. Built DOC Agent, an internal RAG documentation assistant, and a Kubernetes diagnostics agent for flamegraph-based analysis. Also run performance validation across three production GenAI products (AgentNext, WorkNext, Gen EmailBot).</div>
-          <div class="tl-tags">
-            <span>Python</span><span>RAG</span><span>Milvus</span><span>gRPC</span><span>WorkNext</span><span>Gen EmailBot</span><span>H100 GPUs</span>
-          </div>
+          <div class="tl-role">Junior Engineer, AI Development</div>
+          <div class="tl-org">BusinessNext · Noida, India</div>
+          <ul class="bullets">
+            <li><strong>WorkNext (AI summarization engine):</strong> own the LLM summarization system end to end, serving a 20B-parameter model on Nebius H100 GPUs. That covers data flow, prompting, inference and monitoring.</li>
+            <li><strong>Gen EmailBot (NLU + RAG):</strong> own the email-intelligence system end to end, combining NLU with retrieval-augmented generation over Milvus embeddings on the same GenAI infrastructure.</li>
+            <li><strong>Production architecture:</strong> drive improvements across the gRPC, REST and Milvus vector search layers, informing GenAI infrastructure scaling decisions on latency, throughput and cost.</li>
+            <li><strong>Agents:</strong> built DOC Agent, a RAG-powered documentation assistant, and a Kubernetes diagnostics agent that automates flamegraph-based analysis.</li>
+          </ul>
+          <ul class="chips" aria-label="Tools">
+            <li>Python</li><li>Java</li><li>Milvus</li><li>gRPC</li><li>REST</li><li>Kubernetes</li><li>Nebius H100</li><li>Grafana</li>
+          </ul>
         </div>
       </div>
 
       <div class="tl-item">
-        <div class="tl-date">JAN 2025 — JAN 2026</div>
+        <div class="tl-date">JAN 2025 – JAN 2026</div>
         <div>
-          <div class="tl-role">Apprentice — AI Development &amp; Performance Engineering</div>
-          <div class="tl-org">BUSINESSNEXT · Noida, India</div>
-          <div class="tl-desc">Contributed to the LLM inference pipeline for WorkNext (datanext-genai on Sanic, businessnext-datanext-config over gRPC) and to Gen EmailBot, building Milvus-based RAG retrieval and NLU training workflows. Alongside, owned performance validation of three production GenAI products: load tests across a 6-service chain for AgentNext (RAG-powered), LLM inference latency benchmarks for WorkNext, and full email-pipeline throughput tests for Gen EmailBot.</div>
-          <div class="tl-tags">
-            <span>Python</span><span>Java</span><span>Milvus</span><span>gRPC</span><span>JMeter</span><span>Grafana</span><span>OpenTelemetry</span>
-          </div>
+          <div class="tl-role">Apprentice, AI Development</div>
+          <div class="tl-org">BusinessNext · Noida, India</div>
+          <ul class="bullets">
+            <li><strong>LLM inference pipeline (WorkNext):</strong> contributed to the production LLM pipeline through datanext-genai (Sanic) and businessnext-datanext-config (gRPC), supporting reliable scaling of the GenAI layer.</li>
+            <li><strong>RAG and NLU (Gen EmailBot):</strong> built the Milvus-based RAG retrieval and the NLU training workflows in a pipeline handling real-world email volume, across emailpoller, emailsyndication and datanext-advance-analytics.</li>
+          </ul>
+          <ul class="chips" aria-label="Tools">
+            <li>Python</li><li>Java</li><li>Milvus</li><li>Grafana</li><li>Kibana</li><li>gRPC</li><li>REST</li><li>Nebius H100</li><li>AWS S3</li><li>Azure DevOps</li><li>Rancher</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -342,54 +401,75 @@
 <section id="skills">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">// 03 — Skills</div>
-      <h2>Technical Arsenal</h2>
+      <div class="kicker">04 / Skills</div>
+      <h2>Technical toolkit</h2>
     </div>
 
     <div class="skills-grid">
       <div class="skill-card">
-        <h4>LLM &amp; GenAI Development</h4>
-        <div class="chips"><span>LLM Integration</span><span>RAG Pipelines</span><span>Embeddings</span><span>Prompt Engineering</span><span>LangChain</span><span>GenAI Agents</span><span>Groq API</span><span>LLM Inference Benchmarking</span></div>
+        <h3>LLM &amp; GenAI</h3>
+        <ul class="chips"><li>LLM integration</li><li>Prompt engineering</li><li>RAG pipelines</li><li>GenAI agent design</li><li>Text summarization</li><li>NLU</li><li>LLM inference benchmarking (20B model, H100)</li></ul>
       </div>
       <div class="skill-card">
-        <h4>Performance &amp; Reliability</h4>
-        <div class="chips"><span>Load Testing</span><span>Stress Testing</span><span>Apache JMeter</span><span>Flamegraph Profiling</span><span>Fiddler Classic</span></div>
+        <h3>Embeddings &amp; Retrieval</h3>
+        <ul class="chips"><li>Embedding pipelines</li><li>Semantic search</li><li>Vector databases</li><li>Milvus</li><li>ChromaDB</li></ul>
       </div>
       <div class="skill-card">
-        <h4>Observability</h4>
-        <div class="chips"><span>Grafana</span><span>Kibana</span><span>Zabbix</span><span>OpenTelemetry</span></div>
+        <h3>Agentic Frameworks</h3>
+        <ul class="chips"><li>LangChain</li><li>Multi-step LLM agent workflows</li></ul>
       </div>
       <div class="skill-card">
-        <h4>Languages &amp; Frameworks</h4>
-        <div class="chips"><span>Java</span><span>Python</span><span>SQL</span><span>Spring Boot</span><span>Sanic</span><span>Streamlit</span><span>gRPC</span><span>REST</span></div>
+        <h3>Languages &amp; APIs</h3>
+        <ul class="chips"><li>Python</li><li>Java</li><li>SQL</li><li>gRPC</li><li>REST APIs</li><li>Sanic</li></ul>
       </div>
       <div class="skill-card">
-        <h4>Databases</h4>
-        <div class="chips"><span>Milvus</span><span>ChromaDB</span><span>MySQL</span><span>MongoDB</span><span>ClickHouse</span><span>SQL Server</span></div>
+        <h3>Data Stores</h3>
+        <ul class="chips"><li>Milvus</li><li>ChromaDB</li><li>MySQL</li><li>MongoDB</li><li>ClickHouse</li><li>SQL Server</li></ul>
       </div>
       <div class="skill-card">
-        <h4>Cloud &amp; DevOps</h4>
-        <div class="chips"><span>AWS S3</span><span>Azure DevOps</span><span>Jenkins</span><span>Rancher</span><span>Kubernetes</span><span>CI/CD</span></div>
+        <h3>Cloud, DevOps &amp; Monitoring</h3>
+        <ul class="chips"><li>Kubernetes</li><li>Rancher</li><li>AWS S3</li><li>Azure DevOps</li><li>Jenkins</li><li>CI/CD</li><li>Grafana</li><li>Kibana</li><li>Zabbix</li></ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="achievements">
+<section id="education">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">// 04 — Achievements</div>
-      <h2>Certifications &amp; Milestones</h2>
+      <div class="kicker">05 / Education &amp; credentials</div>
+      <h2>Education, certifications and practice</h2>
     </div>
 
-    <div class="ach-grid">
-      <div class="ach-card"><div class="emoji">🎓</div><div><strong>Generative AI Training Program (Live)</strong><span>GeeksforGeeks</span></div></div>
-      <div class="ach-card"><div class="emoji">🏆</div><div><strong>400+ LeetCode Problems</strong><span>Consistent algorithmic problem-solving practice</span></div></div>
-      <div class="ach-card"><div class="emoji">⭐</div><div><strong>HackerRank 5-Star Java</strong><span>+ Software Engineer Intern Certificate</span></div></div>
-      <div class="ach-card"><div class="emoji">☁️</div><div><strong>Microsoft AZ-900</strong><span>Azure Fundamentals Certified</span></div></div>
-      <div class="ach-card"><div class="emoji">⚡</div><div><strong>Microsoft PL-900</strong><span>Power Platform Fundamentals Certified</span></div></div>
-      <div class="ach-card"><div class="emoji">🤖</div><div><strong>ChatGPT for Coders</strong><span>Great Learning — AI tooling for development</span></div></div>
-      <div class="ach-card"><div class="emoji">🔐</div><div><strong>Cybersecurity Fundamentals</strong><span>Certified in security best practices</span></div></div>
+    <div class="edu-grid">
+      <div class="card">
+        <span class="edu-year">2020 – 2024</span>
+        <h3>B.Tech, Computer Science &amp; Engineering</h3>
+        <p>MIET, Meerut, India</p>
+      </div>
+
+      <div class="card">
+        <h3 class="label-sm">Certifications</h3>
+        <ul class="cert-list">
+          <li>Microsoft Certified: Azure Fundamentals <span>AZ-900</span></li>
+          <li>Microsoft Certified: Power Platform Fundamentals <span>PL-900</span></li>
+          <li>Cybersecurity Fundamentals <span>Certified</span></li>
+          <li>Software Engineer Intern <span>Certificate</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="coding">
+      <a class="card" href="https://www.hackerrank.com/profile/abhinavchauhan53" target="_blank" rel="noopener">
+        <span class="pill">HackerRank</span>
+        <strong>5-Star rating in Java</strong>
+        <p>View the HackerRank profile ↗</p>
+      </a>
+      <a class="card" href="https://leetcode.com/u/Abhinavchauhan18/" target="_blank" rel="noopener">
+        <span class="pill">LeetCode</span>
+        <strong>400+ problems solved</strong>
+        <p>View the LeetCode profile ↗</p>
+      </a>
     </div>
   </div>
 </section>
@@ -397,22 +477,26 @@
 <section id="contact">
   <div class="container">
     <div class="contact-box">
-      <h2>Let's Build Something</h2>
-      <p>I'm actively looking to join an AI Development Team. If you're building LLM-powered products, GenAI agents, or RAG systems — let's talk.</p>
+      <h2>Let's build something</h2>
+      <p class="lead">I'm looking for an AI Engineer or LLM Engineer role abroad, where I can design, scale and ship intelligent systems. I'm based in Noida, India, and open to relocation and visa sponsorship.</p>
+      <div class="contact-direct">
+        <a href="mailto:abhinavchauhan591@gmail.com">abhinavchauhan591@gmail.com</a>
+        <a href="tel:+918445669559">+91 84456 69559</a>
+      </div>
       <div class="contact-links">
-        <a href="mailto:abhinavchauhan591@gmail.com">✉ abhinavchauhan591@gmail.com</a>
-        <a href="tel:+918445669559">📞 +91 84456 69559</a>
-        <a href="https://www.linkedin.com/in/abhinav-chauhan-758a7a224/" target="_blank">🔗 linkedin.com/in/abhinav-chauhan</a>
-        <a href="https://www.hackerrank.com/profile/abhinavchauhan53" target="_blank">💻 HackerRank Profile</a>
-        <a href="https://leetcode.com/u/Abhinavchauhan18/" target="_blank">⚡ LeetCode Profile</a>
+        <a class="btn primary" href="mailto:abhinavchauhan591@gmail.com">Send an email →</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/abhinav-chauhan-758a7a224/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn ghost" href="https://www.hackerrank.com/profile/abhinavchauhan53" target="_blank" rel="noopener">HackerRank ↗</a>
+        <a class="btn ghost" href="https://leetcode.com/u/Abhinavchauhan18/" target="_blank" rel="noopener">LeetCode ↗</a>
       </div>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer>
-  Abhinav · AI / GenAI Developer · Noida, India · 2026<br/>
-  Open to AI Development, MLOps, LLM Engineering, and Backend AI roles
+  <div class="container">© 2026 Abhinav · AI Engineer · Noida, India</div>
 </footer>
 
 </body>
